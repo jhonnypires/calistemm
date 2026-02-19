@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Calistenia Militar - Video</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .vsl-container {
+            width: 100%;
+            max-width: 600px;
+            background: #080808;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+        }
+
+        .vsl-header {
+            background: rgba(45, 0, 0, 0.3);
+            border-bottom: 2px solid #330000;
+            padding: 12px 15px;
+            text-align: center;
+            color: #ff4444;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .vsl-header .sub {
+            display: block;
+            font-size: 8px;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        .video-container {
+            width: 100%;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-container {
+            padding: 20px;
+            display: none;
+            /* Hidden by default */
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .btn-vsl-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: #3b5113;
+            /* Olive block green */
+            color: #fff;
+            text-decoration: none;
+            padding: 22px 40px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 10px 25px rgba(59, 81, 19, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulse-subtle 2s infinite ease-in-out;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .btn-vsl-cta:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes pulse-subtle {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px rgba(59, 81, 19, 0.4);
+            }
+
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 15px 35px rgba(59, 81, 19, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px rgba(59, 81, 19, 0.4);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <script>
+        window.pixelId = "693f6628aa325057b1afa47b";
+        var a = document.createElement("script");
+        a.setAttribute("async", "");
+        a.setAttribute("defer", "");
+        a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+        document.head.appendChild(a);
+    </script>
+    <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids async defer></script>
+</head>
+
+<body>
+    <div class="vsl-container">
+        <div class="vsl-header">
+            Tu video ha comenzado, míralo y desbloquea el protocolo.
+            <span class="sub">EL VIDEO DEBE SER VISTO COMPLETO PARA CONTINUAR</span>
+        </div>
+        <div class="video-container" style="padding: 20px 0; background: #000;">
+            <vturb-smartplayer id="vid-699685380437cf6bfc66d42e"
+                style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>
+        </div>
+        <div class="cta-container" id="cta-button-container">
+            <a href="https://pay.hotmart.com/Y103868718A?off=l86x6tx7&checkoutMode=10" class="btn-vsl-cta">
+                OBTENER PROTOCOLO 🔒
+            </a>
+        </div>
+
+        <script type="text/javascript">
+            // Delay appearance: 9m 23s = 563 seconds
+            const DELAY_SECONDS = 563;
+
+            setTimeout(() => {
+                const cta = document.getElementById('cta-button-container');
+                if (cta) {
+                    cta.style.display = 'block';
+                }
+            }, DELAY_SECONDS * 1000);
+
+            var s = document.createElement("script");
+            s.src = "https://scripts.converteai.net/1f2331db-2453-4da3-b17f-cf644e7d0ffa/players/699685380437cf6bfc66d42e/v4/player.js", s.async = !0, document.head.appendChild(s);
+        </script>
+    </div>
+</body>
+
+</html>
