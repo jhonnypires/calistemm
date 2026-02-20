@@ -137,6 +137,225 @@ h1 {
 }
 
 /* Cards & Grid */
+/* =============================================
+   LANDING STEP (Step 1) Premium Design
+   ============================================= */
+
+/* Full-bleed dark gradient background for the landing step */
+.step-0 {
+    position: relative;
+}
+
+.step-0::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(47, 90, 70, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse at 100% 100%, rgba(0, 0, 0, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 0% 100%, rgba(0, 0, 0, 0.6) 0%, transparent 60%),
+        linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.step-0>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Badge pill */
+.step-0 .top-badge {
+    border: 1px solid rgba(59, 122, 90, 0.55);
+    background: rgba(10, 30, 20, 0.85);
+    color: #4CAF7C;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 7px 18px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto 14px;
+}
+
+.step-0 .top-badge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4CAF7C;
+    display: inline-block;
+    box-shadow: 0 0 8px rgba(76, 175, 124, 0.8);
+    animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(0.8);
+    }
+}
+
+/* Headline */
+.step-0 h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.08;
+    text-align: center;
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.step-0 .accent-text {
+    color: #3B7A5A;
+}
+
+/* Subtitle */
+.step-0 .subtitle {
+    color: #8a8a8a;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0 10px;
+    margin-bottom: 18px;
+}
+
+/* Prompt */
+.step-0 .prompt {
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    margin-bottom: 18px;
+    color: #fff;
+}
+
+/* Grid layout for landing cards (2 cols then wraps) */
+.landing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Individual card */
+.landing-card {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+    background: #0d0d0d;
+    border: 1.5px solid rgba(59, 122, 90, 0.18);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* IMAGE fills the card */
+.landing-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    filter: brightness(0.85);
+    transition: filter 180ms ease;
+}
+
+/* Label at the bottom */
+.landing-card-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 12px 14px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+    font-weight: 700;
+    font-size: 13px;
+    color: #ffffff;
+    z-index: 2;
+}
+
+/* Selection dot in upper-right */
+.landing-card-selected-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(76, 175, 124, 0.4);
+    background: rgba(10, 40, 25, 0.5);
+    z-index: 5;
+    transition: all 200ms ease;
+    opacity: 0;
+}
+
+/* ---- STATE: HOVER / TOUCH SLIDE ---- */
+.landing-card.touch-hover {
+    border-color: rgba(76, 175, 124, 0.6);
+    box-shadow:
+        0 0 0 1px rgba(76, 175, 124, 0.2),
+        0 0 18px rgba(76, 175, 124, 0.2),
+        0 6px 24px rgba(0, 0, 0, 0.6);
+    transform: scale(1.02);
+}
+
+.landing-card.touch-hover img {
+    filter: brightness(1);
+}
+
+/* ---- STATE: ACTIVE (pressed) ---- */
+.landing-card:active {
+    border-color: rgba(76, 175, 124, 0.8);
+    box-shadow:
+        0 0 0 2px rgba(76, 175, 124, 0.3),
+        0 0 22px rgba(76, 175, 124, 0.3);
+    transform: scale(1.01);
+}
+
+/* ---- STATE: SELECTED ---- */
+.landing-card.selected {
+    border-color: #3B7A5A;
+    box-shadow:
+        0 0 0 2px rgba(59, 122, 90, 0.4),
+        0 0 26px rgba(59, 122, 90, 0.3);
+    transform: scale(1.01);
+}
+
+.landing-card.selected img {
+    filter: brightness(0.9);
+}
+
+.landing-card.selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 60, 40, 0.18);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 18px;
+}
+
+.landing-card.selected .landing-card-selected-dot {
+    opacity: 1;
+    background: #3B7A5A;
+    border-color: #3B7A5A;
+    box-shadow: 0 0 10px rgba(59, 122, 90, 0.8);
+}
+
+/* =========================================== */
+
 .options-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -145,47 +364,87 @@ h1 {
 }
 
 .option-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    position: relative;
+    border-radius: 18px;
     overflow: hidden;
     cursor: pointer;
-    transition: border-color var(--transition-speed);
-    position: relative;
-    aspect-ratio: 1/1.2;
+    aspect-ratio: 3/4;
+    background: #0d0d0d;
+    border: 1.5px solid rgba(59, 122, 90, 0.18);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
     display: flex;
     flex-direction: column;
 }
 
-.option-card:hover,
-.option-card.selected {
-    border-color: var(--accent-color);
-    border-width: 2px;
+/* HOVER / TOUCH SLIDE */
+.option-card.touch-hover {
+    border-color: rgba(76, 175, 124, 0.6);
+    box-shadow:
+        0 0 0 1px rgba(76, 175, 124, 0.2),
+        0 0 18px rgba(76, 175, 124, 0.2),
+        0 6px 24px rgba(0, 0, 0, 0.6);
+    transform: scale(1.02);
 }
 
+.option-card.touch-hover img {
+    filter: brightness(1);
+}
+
+/* ACTIVE (pressed) */
+.option-card:active {
+    border-color: rgba(76, 175, 124, 0.8);
+    box-shadow:
+        0 0 0 2px rgba(76, 175, 124, 0.3),
+        0 0 22px rgba(76, 175, 124, 0.3);
+    transform: scale(1.01);
+}
+
+/* SELECTED */
+.option-card.selected {
+    border-color: #3B7A5A;
+    box-shadow:
+        0 0 0 2px rgba(59, 122, 90, 0.4),
+        0 0 26px rgba(59, 122, 90, 0.3);
+    transform: scale(1.01);
+}
+
+.option-card.selected img {
+    filter: brightness(0.9);
+}
+
+.option-card.selected::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 60, 40, 0.18);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 18px;
+}
+
+/* Selection dot (replaces old checkmark icon) */
 .selected-check {
     position: absolute;
     top: 10px;
     right: 10px;
-    width: 20px;
-    height: 20px;
-    background-color: var(--accent-color);
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #000;
-    font-size: 12px;
-    font-weight: 900;
+    border: 2px solid rgba(76, 175, 124, 0.4);
+    background: rgba(10, 40, 25, 0.5);
     z-index: 10;
     opacity: 0;
-    transform: scale(0.5);
-    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 200ms ease;
 }
 
 .option-card.selected .selected-check {
     opacity: 1;
-    transform: scale(1);
+    background: #3B7A5A;
+    border-color: #3B7A5A;
+    box-shadow: 0 0 10px rgba(59, 122, 90, 0.8);
 }
 
 .option-card img {
@@ -193,8 +452,9 @@ h1 {
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    opacity: 1;
-    /* Made fully opaque for better visibility */
+    display: block;
+    filter: brightness(0.85);
+    transition: filter 180ms ease;
 }
 
 .option-label {
@@ -202,12 +462,11 @@ h1 {
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 20px 10px 15px;
-    /* Increased padding top for smoother gradient */
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
-    color: white;
+    padding: 28px 12px 14px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+    color: #ffffff;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     z-index: 2;
 }
 

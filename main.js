@@ -11,11 +11,12 @@ const VSL_URL = 'vsl.html'; // Points to the internal VSL page
 
 const quizData = [
     {
-        type: 'intro',
+        type: 'landing',
         badge: 'RECLUTAMIENTO ABIERTO',
-        title: 'CONSIGUE UN FÍSICO MARCADO EN SOLO 21 DÍAS CON EL <span class="accent-text">DESAFÍO DE CALISTENIA MILITAR</span> SIN SALIR DE CASA.',
+        title: 'CONSIGUE UN FÍSICO MARCADO EN SOLO 21 DÍAS CON EL<br><span class="accent-text">DESAFÍO DE CALISTENIA<br>MILITAR</span><br>SIN SALIR DE CASA.',
         subtitle: 'Este programa está diseñado para adaptarse a tu nivel de condición física e idade atual.',
         prompt: 'Selecciona tu edad para comenzar',
+        autoAdvance: true,
         options: [
             { label: 'Edad: 18 - 29', value: '18-29', img: 'https://i.ibb.co/gbzpy93S/imgi-1-18-29.webp' },
             { label: 'Edad: 30 - 39', value: '30-39', img: 'https://i.ibb.co/Rkbn7zLf/imgi-2-30-39.webp' },
@@ -30,6 +31,7 @@ const quizData = [
         question: '¿CUÁL ES TU OBJETIVO PRINCIPAL?',
         title: 'TU <span class="accent-text">OBJETIVO</span>',
         subtitle: 'Personalizaremos tu entrenamiento según lo que busques lograr.',
+        autoAdvance: true,
         options: [
             { label: 'Perder peso', value: 'weight_loss', img: 'https://i.ibb.co/ccM6QJtN/imgi-1-perder-1.jpg' },
             { label: 'Ganar músculo', value: 'muscle_gain', img: 'https://i.ibb.co/B5dt5QxB/imgi-2-ganar-1.jpg' },
@@ -44,6 +46,7 @@ const quizData = [
         question: '¿CUÁL ES TU BIOTIPO ACTUAL?',
         title: 'TU <span class="accent-text">BIOTIPO</span>',
         subtitle: 'Identifica tu estructura física para el protocolo.',
+        autoAdvance: true,
         options: [
             { label: 'Delgado', value: 'ectomorph', img: 'https://i.ibb.co/j9J2h0pB/imgi-1-slim.webp' },
             { label: 'Atlético', value: 'mesomorph', img: 'https://i.ibb.co/LhRYB8Kg/imgi-2-athletic.webp' },
@@ -72,6 +75,7 @@ const quizData = [
         question: 'PREGUNTA 05',
         progress: 56,
         title: '¿Cuántas veces por semana te gustaría entrenar?',
+        autoAdvance: true,
         options: [
             { label: '1-2 veces', value: '1-2', icon: '🗓️' },
             { label: '3-4 veces', value: '3-4', icon: '💪' },
@@ -181,7 +185,7 @@ function renderStep() {
 
     // Inject Header & Progress Bar
     let headerHtml = '';
-    if (step.label && step.type !== 'intro' && step.type !== 'loading' && step.type !== 'approval') {
+    if (step.label && step.type !== 'intro' && step.type !== 'landing' && step.type !== 'loading' && step.type !== 'approval') {
         headerHtml = `
             <div class="quiz-header">
                 <div class="header-top">
@@ -252,6 +256,19 @@ function renderStep() {
             </div>
             <p class="ruler-instruction">ARRASTE PARA AJUSTAR</p>
         `;
+    } else if (step.type === 'landing') {
+        contentHtml += `<div class="landing-grid">`;
+        step.options.forEach((opt, idx) => {
+            const isSelected = state.answers[state.currentStep] === opt.value;
+            contentHtml += `
+                <div class="landing-card ${isSelected ? 'selected' : ''}" data-value="${opt.value}" data-index="${idx}">
+                    <div class="landing-card-selected-dot"></div>
+                    <img src="${opt.img}" alt="${opt.label}" loading="lazy">
+                    <div class="landing-card-label">${opt.label}</div>
+                </div>
+            `;
+        });
+        contentHtml += `</div>`;
     } else if (step.type === 'intro' || step.type === 'body-grid') {
         contentHtml += `<div class="options-grid">`;
         step.options.forEach(opt => {
@@ -399,6 +416,80 @@ function renderStep() {
     container.innerHTML = headerHtml + contentHtml;
 
     if (step.type === 'ruler') initRuler(step);
+    if (step.type === 'landing') initCardTouch('.landing-card', '.landing-grid');
+    if (step.type === 'intro' || step.type === 'body-grid') initCardTouch('.option-card', '.options-grid');
+}
+
+function initCardTouch(cardSelector, gridSelector) {
+    const cards = document.querySelectorAll(cardSelector);
+    const grid = document.querySelector(gridSelector);
+
+    function getCardAtPoint(x, y) {
+        const el = document.elementFromPoint(x, y);
+        if (!el) return null;
+        return el.closest(cardSelector);
+    }
+
+    function setHover(card) {
+        cards.forEach(c => c.classList.remove('touch-hover'));
+        if (card) card.classList.add('touch-hover');
+    }
+
+    function clearHover() {
+        cards.forEach(c => c.classList.remove('touch-hover'));
+    }
+
+    // Desktop mouse hover & click
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => card.classList.add('touch-hover'));
+        card.addEventListener('mouseleave', () => card.classList.remove('touch-hover'));
+        card.addEventListener('click', () => {
+            if (card.dataset.value) {
+                selectOption(card.dataset.value);
+            } else {
+                // For cards without data-value (those with inline onclick),
+                // the inline onclick will handle it, but we can trigger it too
+                // just in case they are programmatically created without inline onclick.
+                // However, the current code has both.
+            }
+        });
+    });
+
+    if (!grid) return;
+
+    // Mobile touch slide-over
+    let touchActive = false;
+    grid.addEventListener('touchstart', (e) => {
+        touchActive = true;
+        const t = e.touches[0];
+        setHover(getCardAtPoint(t.clientX, t.clientY));
+    }, { passive: true });
+
+    grid.addEventListener('touchmove', (e) => {
+        if (!touchActive) return;
+        const t = e.touches[0];
+        setHover(getCardAtPoint(t.clientX, t.clientY));
+    }, { passive: true });
+
+    grid.addEventListener('touchend', (e) => {
+        touchActive = false;
+        const t = e.changedTouches[0];
+        const card = getCardAtPoint(t.clientX, t.clientY);
+        clearHover();
+        if (card) {
+            // For landing, use dataset.value; for option-cards, trigger the existing onclick
+            if (card.dataset.value) {
+                selectOption(card.dataset.value);
+            } else {
+                card.click();
+            }
+        }
+    }, { passive: true });
+
+    grid.addEventListener('touchcancel', () => {
+        touchActive = false;
+        clearHover();
+    });
 }
 
 function initRuler(step) {
